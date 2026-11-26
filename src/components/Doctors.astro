@@ -1,0 +1,32 @@
+---
+import {doctorHighlightsEn} from '../data/doctors-en';
+import {language} from '../lib/locale';
+const {locale,en,text,path}=language(Astro.url.pathname);
+import {site,doctors, doctorHighlights} from '../config/site';
+import Photo from './Photo.astro';
+import {doctorPath} from '../lib/schema';
+const {related = [],about=false} = Astro.props;
+---
+<section class="section doctors-section" style={related.length ? '--h:2' : undefined} aria-labelledby="doctors-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="doctors-h">{text('Tus cirujanos maxilofaciales en Quito','Your maxillofacial surgeons in Quito')}</h2>
+      {about?<p class="clinic-about">{text(`Entre Máxilos es la consulta de la Dra. Cinthya Quisiguiña y el Dr. Freddy Vivero, cirujanos orales y maxilofaciales formados en la UNAM y certificados por el Consejo Mexicano de Cirugía Oral y Maxilofacial. Te atendemos en el ${site.building}, en ${site.city}, para valorar tu salud oral y facial.`,`Entre Máxilos is the practice of Dra. Cinthya Quisiguiña and Dr. Freddy Vivero, oral and maxillofacial surgeons trained at UNAM and certified by the Consejo Mexicano de Cirugía Oral y Maxilofacial. At ${site.building} in ${site.city}, we assess your oral and facial health and explain your options.`)}</p>:<p>{text('En Entre Máxilos, conoce a quienes te escuchan y te explican cada paso.','At Entre Máxilos, meet the surgeons who listen and help you understand each step.')}</p>}
+    </div>
+    <div class="grid doctors-grid">
+      {Object.entries(doctors).map(([key, d]) => (
+        <article class="card span-6 doctor-card">
+          <div class="doctor-portrait">
+            <Photo name={key==='cinthya'?'dra-quisiguina':'dr-vivero'} source="ai-portrait" usage="portrait" alt={`${d.short}, ${text(key==='cinthya'?'cirujana maxilofacial':'cirujano maxilofacial','maxillofacial surgeon')}`}/>
+          </div>
+          <div class="card__body">
+            <h3>{d.short}</h3>
+            <ul class="doctor-credentials">{(en?doctorHighlightsEn:doctorHighlights)[key].map(line => <li>{line}</li>)}</ul>
+            <a class="link" href={doctorPath(key,locale)}>{text('Ver formación y publicaciones','See training and publications')}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+    {related.length > 0 && <div class="related"><h3>{text('Tratamientos relacionados','Related treatments')}</h3><ul class="rows">{related.map(t => <li><a class="link" href={path(`/tratamientos/${t.slug}/`)}>{t.name}</a></li>)}</ul><a class="link" href={path('/contacto/')}>{text('Solicitar una cita','Request an appointment')}</a></div>}
+  </div>
+</section>

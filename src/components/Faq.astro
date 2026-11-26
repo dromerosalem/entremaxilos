@@ -1,0 +1,7 @@
+---
+import {faqLinkLabel} from '../lib/schema';
+import {language} from '../lib/locale';
+const {locale,en,text,path}=language(Astro.url.pathname);
+const {items,treatment=false}=Astro.props;
+---
+<section class:list={["section", "faq-section",{"faq-with-followup":Astro.slots.has("default"),"treatment-section":treatment}]} aria-labelledby="faq-h"><div class="wrap"><div class="grid"><div class="span-5 section-head"><h2 id="faq-h">{text('Preguntas frecuentes','Frequently asked questions')}</h2><p>{text('Trae tus dudas a la consulta; las conversamos contigo.','Bring your questions to your visit so we can talk them through.')}</p><a class="link" href={path('/contacto/')}>{text('Solicitar una cita','Request an appointment')}</a></div><div class="faq span-6 start-7" data-treatment-copy={treatment||undefined}>{items.map(([q,a,link])=><article class="faq__item"><h3>{q}</h3><p>{a}{link&&<> <a class="link" href={path(link)}>{faqLinkLabel(link,locale)}</a></>}</p></article>)}</div></div><div class="faq-followup"><slot/></div></div></section>

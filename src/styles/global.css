@@ -1,0 +1,423 @@
+/* Fallback sized to Red Hat Display (measured 97.7% of Arial/Roboto width), so headings wrap the same before and after the font loads. */
+@font-face { font-family: "Red Hat Display Fallback"; src: local("Arial"), local("Roboto"), local("Helvetica"); size-adjust: 97.7%; }
+:root {
+  --p-bg: #f7f8fb; --p-surface: #eaeef6; --p-ink: #121833; --p-muted: #4a5370;
+  --p-accent: #1f2f86; --p-accent-ink: #f7f8fb; --p-action: #1f2f86; --p-action-ink: #f7f8fb;
+  --p-inv-bg: #121833; --p-inv-surface: #1e2540; --p-inv-ink: #f7f8fb; --p-inv-muted: #969baa;
+  --p-inv-accent: #f7f8fb; --p-inv-accent-ink: #121833; --p-inv-action: #f7f8fb; --p-inv-action-ink: #121833;
+  --font-display: "Red Hat Display Variable", "Red Hat Display", "Red Hat Display Fallback", system-ui, sans-serif;
+  --font-text: "Red Hat Text Variable", "Red Hat Text", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+}
+*{box-sizing:border-box}html{scroll-padding-top:96px}body{padding-bottom:88px}img{max-width:100%}picture{display:block}a,button,input,select,textarea{touch-action:manipulation}address{font-style:normal}p{overflow-wrap:break-word}.nav__logo img{width:160px;height:auto}.breadcrumbs ol{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0}.breadcrumbs li+li:before{content:'/';margin-right:8px}.breadcrumbs a{display:inline-flex;align-items:center;min-height:44px}.hero__media picture,.hero__media picture img{width:100%;height:100%;object-fit:cover}.hero__media{min-width:0}.hero h1{overflow-wrap:normal;hyphens:manual}.ly-float{max-width:100%;font-size:14px}.ly-float__title{font-size:16px}.rows small{display:block;font-size:16px;font-weight:400}.portrait-slot{background:var(--p-accent);color:var(--p-bg);display:flex;min-height:280px;align-items:center;justify-content:center;flex-direction:column;gap:24px;padding:24px;border-radius:var(--r-lg)}.portrait-slot img{filter:brightness(0) invert(1);width:120px;height:120px}.portrait-slot span{font-family:var(--font-display);font-size:24px}.doctor-card .card__body{padding:24px}.doctor-card{overflow:hidden}.close-picture{overflow:hidden;border-radius:var(--r-lg)}.close-picture img{width:100%;height:360px;object-fit:cover}.booking-form{background:var(--p-surface);padding:24px;border-radius:var(--r-lg)}.form__grid{display:grid;gap:16px}.field label{display:block;font-size:14px;margin-bottom:8px}.field input:not([type=checkbox]),.field select,.field textarea{width:100%;min-height:48px;background:var(--p-bg);border:1px solid var(--p-muted);border-radius:var(--r-sm);font:inherit;padding:12px;color:var(--p-ink)}.field .consent{display:flex;gap:12px;align-items:flex-start;min-height:44px;font-size:14px}.consent input{width:22px;height:22px;flex:none;margin-top:4px}.field__error{display:block;color:#9b1927;font-size:14px}.honey{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.mobile-actions{position:fixed;inset:auto 0 0;z-index:20;background:var(--p-bg);border-top:1px solid var(--p-surface);display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:12px 8px calc(12px + env(safe-area-inset-bottom))}.mobile-actions .btn{width:100%;padding-inline:8px;font-size:13px;min-height:48px;gap:4px;white-space:normal;text-align:center}.mobile-actions .btn img{flex:none}.medical-review{font-size:14px;color:var(--p-muted);margin-top:32px}.medical-copy{max-width:62ch}.medical-copy p{margin-top:16px}.medical-copy li{margin-block:12px}.section .faq__item h3{font-size:22px}.faq__item p{font-size:16px}.develop{margin:0;overflow:hidden;border-radius:var(--r-lg)}.develop img{width:100%;height:480px;object-fit:cover}.publication-list{padding-left:24px}.publication-list li{margin-bottom:24px;overflow-wrap:anywhere}.publication-list a{min-height:44px;display:inline-flex;align-items:center}.profile-hero{min-height:calc(100svh - 56px);padding:128px 0 64px}.profile-hero h1{font-size:clamp(38px,4.5vw,64px);line-height:1.08}.profile-hero .portrait-slot{margin-top:32px}.footer__col a{min-height:44px;display:inline-flex;align-items:center}.footer__legal{flex-wrap:wrap}.closing__links p,.closing__links address{font-size:16px}.map-facade{padding:32px;background:var(--p-surface);border-radius:var(--r-lg)}.map-facade p{margin-block:24px}.basic-hero{padding:144px 0 64px;min-height:60svh}.basic-hero h1{font-size:clamp(38px,4.5vw,64px)}
+@media(min-width:640px){.nav__logo img{width:180px}.mobile-actions{display:none}body{padding-bottom:0}.booking-form{padding:48px}.profile-hero .portrait-slot{margin-top:0}.close-picture img{height:480px}}
+@media(min-width:1024px){.nav__logo img{width:184px}.nav__links{gap:16px}.nav__link{font-size:14px}.nav__actions .btn{padding-inline:16px}.portrait-slot{min-height:340px}.profile-hero{padding-top:160px}.closing__cta .close-picture img{max-height:520px}}
+@media(max-width:639px){.hero--split .hero__text h1{font-size:36px}.hero__lead{font-size:18px!important}.ly-float{position:absolute!important;bottom:12px!important;left:12px!important;padding:12px!important;width:calc(100% - 24px)}.section:not([data-moment="photo-chapters"]){height:auto!important;min-height:100svh}.breadcrumbs li{line-height:1.3}.footer .grid{row-gap:32px}.mo-ph__pic picture,.mo-ph__pic img{height:100%;width:100%;object-fit:cover}.closing{height:auto!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Astro Picture keeps the kit's photograph sizing with a picture wrapper. */
+.mo-ph__pic > picture,.mo-ph__pic > picture > img{display:block;width:100%;height:100%;object-fit:cover}
+[data-moment="photo-chapters"]:not(.is-live) .mo-ph__pic > picture > img{aspect-ratio:4/3;height:auto}
+[data-moment="photo-chapters"].is-live .mo-ph__pic > picture > img{height:100%;transform:scale(var(--mo-z,1));transform-origin:50% 100%}
+main > .profile-hero,main > .basic-hero{height:auto;min-height:100svh}
+footer.closing{--h:2;--hm:2}
+.hero--split .hero__media{flex-shrink:0}
+.card__body{padding:24px}.card__body h3{font-size:var(--t-card)}.card__body>*+*{margin-top:12px}.card>.m-zoom img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+@media(max-width:639px){.nav:not(.is-open) .nav__actions{display:none}.nav__toggle{margin-left:auto}.mo-ph__head{padding-bottom:0}.develop img{height:auto;aspect-ratio:4/3}}
+body.nav-locked .mobile-actions{display:none}
+@media(min-width:640px){[data-moment="photo-chapters"]:not(.is-live) .mo-ph__pic > picture > img{aspect-ratio:4/5;max-height:44svh}}
+.related{margin-top:48px}.related h3{font-size:var(--t-card)}
+main > .legal-content{height:auto;min-height:200svh}.legal-content>.wrap{height:auto!important}
+
+/* Director QA round 1: shared component layout corrections. */
+.hero--split > .wrap { grid-template-rows: minmax(0, 1fr); row-gap: 0; }
+.hero h1 { hyphens: manual; }
+.rows > li > a.link { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); min-height: 44px; width: 100%; }
+html[data-motion] .rows > li > a.link { background-image: none; text-decoration: none; }
+.rows > li > a.link::after { flex: none; }
+#tratamientos .frame--photo { align-self: stretch; margin: 0; }
+#tratamientos .frame--photo > picture { position: absolute; inset: 0; width: 100%; height: 100%; }
+#tratamientos .frame--photo img { width: 100%; height: 100%; object-fit: cover; }
+.urgency-copy > h2 + p { margin-top: var(--s-5); }
+.urgency-copy > p + p { margin-top: var(--s-4); }
+.urgency-list { margin-block: var(--s-5); padding: 0; }
+.urgency-list > li + li { margin-top: var(--s-2); }
+.urgency-copy > .link { margin-top: var(--s-5); }
+#urgencias .develop { align-self: stretch; height: 100%; }
+#urgencias .develop > picture, #urgencias .develop img { width: 100%; height: 100%; object-fit: cover; }
+.doctors-grid { flex: none; align-items: start; align-content: start; min-height: 0; }
+.doctors-grid > .doctor-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-5); align-self: start; align-items: start; align-content: start; padding: var(--s-5); }
+.doctor-portrait { aspect-ratio: 4 / 5; width: min(100%, 200px); margin: 0 auto; overflow: hidden; background: var(--p-accent); border-radius: var(--r-md); }
+.doctor-portrait img { display: block; width: 100%; height: 100%; object-fit: contain; padding: var(--s-5); }
+.doctor-card > .card__body { padding: 0; min-width: 0; }
+.doctor-card h3 { font-size: var(--t-card); }
+.doctor-credentials { list-style: none; padding: 0; margin: var(--s-4) 0 var(--s-5); display: grid; gap: var(--s-3); }
+.doctor-credentials li { font-size: 16px; line-height: 1.5; }
+.doctor-card .link { font-size: 16px; }
+/* The close and directory flow in separate solid rows; neither may overlap the photo. */
+footer.closing { height: auto; min-height: calc(2 * 100svh); background: var(--p-bg); color: var(--p-ink); }
+footer.closing > .wrap { height: auto; grid-template-rows: auto auto; gap: var(--s-8); }
+footer.closing .closing__cta { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: start; gap: var(--s-5); }
+.close-copy { min-width: 0; }
+.close-copy > .section-head { margin-bottom: var(--s-6); }
+.close-copy > .btn { width: 100%; }
+.close-copy .booking-form { padding: var(--s-5); }
+.close-picture { position: relative; margin: 0; width: 100%; aspect-ratio: 4 / 5; align-self: stretch; background: var(--p-surface); }
+.close-picture > picture { position: absolute; inset: 0; width: 100%; height: 100%; }
+.closing__cta .close-picture img { width: 100%; height: 100%; max-height: none; object-fit: cover; }
+footer.closing .closing__cta { isolation: isolate; }
+.closing__links { position: relative; z-index: 1; isolation: isolate; background: var(--p-bg); color: var(--p-ink); }
+.closing__links > .grid, .closing__links > .grid > *, .closing__links .footer__legal { background: var(--p-bg); }
+.closing__links .footer__col a { color: var(--p-ink); }
+.consent .privacy-link { display: inline; font-weight: 400; color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.consent .privacy-link::after { content: none; }
+.mobile-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.mobile-actions { transition: transform 180ms ease; }
+.mobile-actions.is-footer-visible { transform: translateY(100%); }
+/* the bar slides away; its buttons must not run their colour fade when inert toggles */
+.mobile-actions.is-footer-visible > .btn { transition: none; }
+@media (prefers-reduced-motion: reduce) { .mobile-actions { transition: none; } }
+.mobile-actions > .btn { min-width: 0; min-height: 48px; height: 48px; font-size: 16px; white-space: nowrap; gap: 8px; }
+.mobile-actions > .btn::after { content: none; }
+.mobile-actions > .btn--secondary { border: 1px solid var(--p-action); background: var(--p-surface); color: var(--p-ink); }
+/* All chapter words switch as one unit; outgoing and incoming titles never blend. */
+[data-moment="photo-chapters"].is-live .mo-ph__ch:not(.is-on) { visibility: hidden; }
+[data-moment="photo-chapters"].is-live .mo-ph__ch.is-on { visibility: visible; }
+@media (min-width: 1024px) {
+  main > #urgencias > .wrap { grid-template-rows: minmax(0, 1fr); align-content: stretch; }
+  .doctors-grid > .doctor-card { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: start; }
+  .doctor-portrait { width: 100%; margin: 0; }
+  .doctors-section > .wrap > .section-head { margin-bottom: var(--s-7); }
+}
+@media (max-width: 1023px) {
+  #tratamientos .frame--photo { position: relative; aspect-ratio: 4 / 3; min-height: 0; }
+  #urgencias .develop { height: auto; aspect-ratio: 4 / 3; }
+  footer.closing .closing__cta { grid-template-columns: minmax(0, 1fr); gap: var(--s-7); }
+  .closing__cta > .close-copy, .closing__cta > .close-picture { grid-column: 1 / -1; }
+  .close-picture { aspect-ratio: 1; }
+}
+@media (max-width: 639px) {
+  .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
+  main > .hero--split { padding-top: calc(var(--nav) + var(--hgap)); padding-bottom: calc(var(--hpadb) + 72px + env(safe-area-inset-bottom)); }
+  .hero--split > .wrap > .hero-text { height: 100%; min-height: 0; }
+  .hero--split .hero__text { flex: none; }
+  .hero--split .hero__text > * + * { margin-top: var(--s-4); }
+  .hero--split .hero__text > .btn-row { margin-top: var(--s-5); gap: var(--s-2); }
+  .hero--split .hero__lead { font-size: 17px !important; line-height: 1.5; }
+  .hero--split > .wrap { height: auto; }
+  main > .hero--home > .wrap { height: 100%; }
+  .doctors-section { --hm: 2; min-height: calc(2 * 100svh); }
+  .doctors-grid { grid-template-rows: auto auto; row-gap: var(--s-5); }
+  .close-picture { aspect-ratio: 342 / 360; }
+  footer.closing { min-height: 0; }
+  /* Use the system's 96/48 section padding, with no unused fractional footer row. */
+  .section:not([data-moment="photo-chapters"]) > .wrap { height: auto; }
+}
+@media (min-width: 360px) and (max-width: 639px) and (min-height: 800px) {
+  main > .hero--home { height: 100svh; min-height: 0; }
+}
+@media (min-width: 1280px) {
+  /* Keep the section's foot filled after removing the cards' forced height. */
+  .doctors-section:not(:has(.related)) .doctors-grid { margin-top: auto; }
+  .doctors-grid > .doctor-card { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+}
+@media (min-width: 640px) and (max-width: 1279px) {
+  main > .doctors-section { height: auto; min-height: calc(2 * 100svh); }
+  .doctors-grid > .doctor-card { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .doctor-portrait { width: min(100%, 240px); margin: 0 auto; }
+}
+@media (max-width: 639px) {
+  /* Balance the sticky bar clearance with the following section's system spacing. */
+  main > .hero--home + .section { padding-top: var(--s-7); }
+  main [data-moment="photo-chapters"].is-live > .mo-ph { padding-bottom: calc(var(--s-6) + 72px + env(safe-area-inset-bottom)); }
+}
+@media (max-width: 767px) {
+  /* Home: fill two phone screens with portraits and credentials, not empty spacing. */
+  #proceso + .doctors-section { --hm: 2; min-height: 200svh; padding-top: var(--s-7); }
+  #proceso + .doctors-section > .wrap { flex: 1; }
+  #proceso + .doctors-section .doctors-grid { flex: 1; grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  #proceso + .doctors-section .doctor-card { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(250px, 1fr) auto; align-self: stretch; }
+  #proceso + .doctors-section .doctor-portrait { width: 100%; height: 100%; aspect-ratio: auto; margin: 0; }
+}
+html[data-buttons] .mobile-actions > .btn::after { content: none; display: none; }
+html[data-buttons] .mobile-actions > .btn--secondary,
+html[data-buttons] .mobile-actions > .btn--secondary:hover { border: 1px solid var(--p-action); background: var(--p-surface); color: var(--p-ink); text-decoration: none; }
+#proceso .mo-ph__head { max-width: none; }
+#proceso .mo-ph__head > p { max-width: 60ch; }
+
+/* Inner pages share the home system; navigation participates in each hero's flow. */
+.breadcrumbs { position: static; width: 100%; font-size: var(--t-small); margin-bottom: var(--s-5); }
+.breadcrumbs ol { margin: 0; align-items: center; gap: 0 var(--s-2); }
+.breadcrumbs li { min-width: 0; line-height: 1.5; overflow-wrap: anywhere; }
+.inner-page > :is(.hero, .basic-hero) > .wrap { display: flex; flex-direction: column; gap: 0; }
+.inner-page > .hero > .wrap > .hero-text { height: auto; flex: 1; }
+.inner-page > :is(.hero, .basic-hero) { padding-top: calc(var(--nav) + var(--s-5)); }
+.inner-page > .profile-hero { height: auto; min-height: 100svh; }
+.profile-grid { align-items: start; }
+.profile-grid .hero__lead { margin-top: var(--s-5); }
+.profile-grid .hero__text > .btn { margin-top: var(--s-6); }
+.profile-grid .portrait-slot { aspect-ratio: 4 / 5; min-height: 0; margin: 0; width: 100%; align-self: start; text-align: center; }
+.profile-grid .portrait-slot span { font-size: var(--t-card); }
+.inner-page .medical-copy > :is(h2, h3):not(:first-child) { margin-top: var(--s-7); }
+.inner-page .medical-copy > :is(h2, h3) + :is(p, ul, ol) { margin-top: var(--s-5); }
+.inner-page .medical-copy { max-width: none; }
+.procedure-steps { list-style: decimal; padding-left: var(--s-5); margin-block: var(--s-5); }
+.procedure-steps li { padding-left: var(--s-2); }
+.procedure-steps li::marker { font-weight: 500; color: var(--p-accent); }
+.inner-page .develop { margin: 0; height: 100%; }
+.inner-page .develop > picture, .inner-page .develop img { width: 100%; height: 100%; object-fit: cover; }
+.credential-rows { padding: 0; margin-top: var(--s-5); }
+.inner-page .credential-rows > li { margin: 0; padding-block: var(--s-4); border-bottom: 1px solid var(--line); }
+.inner-page .credential-rows + .link { margin-top: var(--s-4); }
+.profile-awards { margin-bottom: var(--s-7); }
+.awards-grid, .publication-list, .legal-grid { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: var(--gutter); }
+.publication-list { padding: 0; margin: 0; }
+.publication-list > li { margin: 0; padding-block: var(--s-5); border-bottom: 1px solid var(--line); }
+.publication-list h3 { font-size: var(--t-h3); }
+.publication-list p { margin-top: var(--s-3); }
+.publication-list a { margin-top: var(--s-2); overflow-wrap: anywhere; }
+.inner-page > .profile-publications { height: auto; min-height: 200svh; }
+.inner-page > .profile-publications > .wrap { height: auto; }
+.inner-page > .legal-content > .legal-grid { display: grid; max-width: var(--container); row-gap: var(--s-7); }
+.legal-grid > :last-child { grid-column: 1 / -1; }
+.inner-page .basic-hero > .wrap > h1 + p { margin-top: var(--s-5); }
+.inner-page .basic-hero > .wrap > .btn { align-self: start; margin-top: var(--s-6); }
+.inner-page .contact-section .map-facade { margin-top: var(--s-6); }
+.faq-followup:empty { display: none; }
+.faq-followup:not(:empty) { margin-top: var(--s-7); }
+.inner-page > .doctors-section { --h: 1; height: auto; min-height: 100svh; }
+.inner-page > .doctors-section > .wrap { height: auto; }
+.inner-page .doctors-grid { margin-top: 0; }
+@media (min-width: 640px) {
+  .awards-grid, .publication-list, .legal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1024px) {
+  .inner-page > .profile-hero { height: 100svh; }
+  .inner-page > .profile-hero > .wrap { height: 100%; }
+}
+@media (max-width: 1023px) {
+  .inner-page > .section > .wrap.grid { row-gap: var(--s-7); }
+  .inner-page > .profile-hero > .wrap { height: auto; }
+  .profile-grid { row-gap: var(--s-7); }
+  .profile-grid .portrait-slot { width: min(100%, 400px); }
+  .inner-page .develop { height: auto; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 639px) {
+  .inner-page > .hero--split { padding-bottom: var(--s-5); }
+  .inner-page > .hero + .section { padding-top: var(--s-7); }
+  .inner-page > .hero--split > .wrap > .hero-text { height: auto; }
+  .inner-page > .profile-hero { padding-bottom: var(--s-5); }
+  .inner-page .medical-copy > :is(h2, h3):not(:first-child) { margin-top: var(--s-6); }
+  .inner-page .medical-copy > :is(h2, h3) + :is(p, ul, ol) { margin-top: var(--s-4); }
+  .inner-page > .section { padding-bottom: var(--s-7); }
+  .inner-page > .doctors-section { --hm: 1; }
+  .inner-page .doctors-grid > .doctor-card { grid-column: 1 / -1; }
+  .inner-page > .basic-hero { min-height: 0; padding-bottom: var(--s-5); }
+  .inner-page > .basic-hero + .section { padding-top: var(--s-7); }
+  .inner-page .basic-hero > .wrap > .btn { width: 100%; }
+}
+
+.inner-page > .contact-section { height: auto; min-height: 100svh; }
+.inner-page > .contact-section > .wrap { height: auto; }
+.inner-page .legal-grid { margin-top: var(--s-7); }
+.inner-page .legal-grid p { max-width: 62ch; }
+
+.inner-page > .faq-with-followup { height: auto; min-height: 100svh; }
+.inner-page > .faq-with-followup > .wrap { height: auto; }
+.inner-page .map-facade > .btn { width: 100%; height: auto; min-height: 44px; white-space: normal; line-height: 1.5; padding-block: var(--s-3); }
+.publication-list a { max-width: 100%; }
+
+/* Longer treatment copy keeps the existing grid and spacing while flowing without clipping. */
+.inner-page > .treatment-section { height: auto; min-height: 100svh; }
+.inner-page > .treatment-section > .wrap { height: auto; }
+.treatment-section .medical-copy { min-width: 0; }
+.treatment-section .medical-copy > .link { margin-top: var(--s-5); }
+.medical-alert { background: var(--p-surface); border-radius: var(--r-lg); padding: var(--s-5); }
+.medical-alert p { margin-top: var(--s-5); }
+.treatment-table { margin-top: var(--s-6); }
+.treatment-table table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.treatment-table th, .treatment-table td { padding: var(--s-4); text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; font-size: var(--t-body); }
+.treatment-table thead { background: var(--p-surface); }
+.table-mobile-label { display: none; }
+.inner-page > .treatment-sources { height: auto; min-height: 0; }
+.team-publications { margin-bottom: var(--s-6); }
+.treatment-sources h2 { font-size: var(--t-h3); }
+.treatment-sources ul { margin-top: var(--s-5); padding: 0; }
+.treatment-sources a { min-height: 44px; display: inline-flex; align-items: center; font-size: var(--t-small); }
+/* Formation, trajectory and awards now share one content-driven section. */
+.inner-page > .profile-background { height: auto; min-height: 100svh; }
+.inner-page > .profile-background > .wrap { height: auto; }
+.profile-background .profile-awards { margin-bottom: 0; }
+/* Long-form desktop pages follow their content, using the system's section padding. */
+@media (min-width: 1024px) {
+  .inner-page > :is(.treatment-section, .treatment-sources, .profile-background, .profile-publications, .faq-section) { height: auto; min-height: 0; }
+  .inner-page > :is(.treatment-section, .treatment-sources, .profile-background, .profile-publications, .faq-section) > .wrap { height: auto; }
+  .faq-section .section-head { align-self: start; align-content: start; }
+}
+@media (max-width: 639px) {
+  .treatment-table table, .treatment-table tbody, .treatment-table tr, .treatment-table th, .treatment-table td { display: block; }
+  .treatment-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .treatment-table tr { margin-bottom: var(--s-5); }
+  .treatment-table th, .treatment-table td { padding: var(--s-4) 0; font-size: var(--t-body); }
+  .treatment-table .table-mobile-label { display: inline; font-weight: 500; }
+}
+
+/* 10 treatments: two columns on wide screens so the footer stays within two screens */
+@media (min-width:1024px){.footer__col--treat ul{grid-template-columns:1fr 1fr;column-gap:32px}}
+
+/* Locale links share the existing centred navigation and mobile menu. */
+.language-switch { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 8px; font-size: 14px; text-decoration: underline; text-underline-offset: 4px; }
+.language-switch:hover { color: var(--p-accent); }
+.nav__language { display: flex; margin-left: auto; }
+@media (max-width: 1023px) {
+  .nav__bar { gap: var(--s-2); }
+  .nav.is-open .nav__language { display: none; }
+  .nav.is-open .nav__actions { flex-wrap: wrap; }
+  .nav.is-open .nav__actions > .language-switch { display: inline-flex; }
+}
+@media (min-width: 1024px) {
+  .nav__language { display: none; }
+  .nav--centre .nav__bar { gap: var(--s-4); }
+  .nav__actions { gap: var(--s-2); }
+  .nav__actions .btn { padding-inline: 12px; font-size: 14px; }
+}
+
+/* Blog reading pages reuse medical typography and the existing spacing tokens. */
+.blog-article { padding-top: calc(var(--nav) + var(--s-5)); padding-bottom: var(--s-7); }
+.article-header h1 { max-width: 22ch; font-size: var(--t-h1); overflow-wrap: anywhere; }
+.article-header > :is(p, .btn) { margin-top: var(--s-4); }
+.article-header .medical-review { margin-top: var(--s-3); }
+.article-meta, .article-byline { font-size: var(--t-small); }
+.article-meta { color: var(--p-muted); }
+.article-header .btn { margin-top: var(--s-5); width: 100%; white-space: normal; }
+.article-byline a, .article-meta a { display: inline-flex; align-items: center; min-height: 44px; }
+.wrap.article-reading { max-width: 70ch; margin-top: var(--s-7); }
+.article-reading .medical-copy { line-height: 1.75; overflow-wrap: anywhere; }
+.article-reading h2 { font-size: var(--t-h3); line-height: 1.3; }
+.article-reading .medical-copy > h2:not(:first-child) { margin-top: var(--s-7); }
+.article-reading .medical-alert { margin-top: var(--s-5); }
+.article-image { margin: var(--s-7) 0; overflow: hidden; border-radius: var(--r-lg); }
+.article-image img { display: block; width: 100%; height: auto; }
+.article-related, .article-sources { margin-top: var(--s-7); }
+.article-related .btn { margin-top: var(--s-5); width: 100%; white-space: normal; }
+.article-sources li { list-style: none; }
+.article-sources a { overflow-wrap: anywhere; }
+.inner-page > .blog-index { height: auto; min-height: 0; }
+.blog-index > .wrap { height: auto; }
+.blog-index__grid { row-gap: var(--s-6); align-items: start; }
+.blog-intro > p { margin-top: var(--s-5); }
+.blog-intro > .btn { margin-top: var(--s-6); }
+.blog-list { list-style: none; padding: 0; margin: 0; }
+.blog-list > li { padding-block: var(--s-5); border-bottom: 1px solid var(--line); }
+.blog-list > li:first-child { padding-top: 0; }
+.blog-list h2 { font-size: var(--t-h3); line-height: 1.3; }
+.blog-list h2 a { display: inline-flex; align-items: center; min-height: 44px; }
+/* header shares the reading column, so the article has one left edge */
+.wrap.article-header { max-width: 70ch; }
+.blog-list p { margin-top: var(--s-4); }
+@media (min-width: 640px) {
+  .article-header .btn, .article-related .btn { width: auto; }
+}
+
+.inner-page > .read-also { height: auto; min-height: 0; }
+.read-also > .wrap { height: auto; }
+.read-also h2 { font-size: var(--t-h3); }
+.read-also a { margin-top: var(--s-5); min-height: 44px; display: inline-flex; align-items: center; }
+
+/* ---- Content-height layout (inner pages) ----
+   The kit forces every section to whole screens (min-height 100svh, closing 200svh). On inner
+   pages that left blank bands under short content, and on short laptop screens long content
+   (the 10 treatment cards) overlapped the next block. Inner pages and their closing block now
+   take their content's height with one shared vertical rhythm. The home page keeps the kit's
+   one-screen sections, which the design gate checks. */
+:root { --sec-y: clamp(64px, 10vh, 120px); }
+main.inner-page > :is(section, .section),
+main.inner-page ~ footer.closing { height: auto !important; min-height: 0 !important; }
+main.inner-page > :is(section, .section) > .wrap,
+main.inner-page ~ footer.closing > .wrap { height: auto !important; }
+main.inner-page > :is(section, .section):not(.hero):not(.basic-hero):not(.profile-hero) { padding-block: var(--sec-y); }
+main.inner-page ~ footer.closing { padding-top: var(--sec-y); }
+
+/* split heroes on inner pages: the photo takes a fixed proportion, the text sits centred beside it */
+.inner-page > .hero--split { padding-bottom: var(--s-6); }
+@media (min-width: 640px) {
+  .inner-page > .hero--split .hero__media { height: auto !important; aspect-ratio: 4 / 3; max-height: 68svh; min-height: 0; flex: none; }
+  .inner-page > .hero--split .hero__media :is(picture, img) { height: 100%; }
+  .inner-page > .hero--split .hero__grid { align-items: center; }
+  .inner-page > .hero--split .hero__text { align-self: center; }
+}
+
+/* inner closing: the photo matches the copy instead of standing two screens tall */
+main.inner-page ~ footer.closing .close-picture { aspect-ratio: 4 / 3; align-self: center; }
+main.inner-page ~ footer.closing .closing__cta { align-items: center; }
+main.inner-page ~ footer.closing .close-copy { align-self: center; }
+
+/* Two columns side by side (FAQ intro, blog intro, treatment and doctor text): the shorter one follows
+   the reader until the longer one ends. Base.astro adds .is-follow only when that column fits on screen
+   and its grid holds just the two columns, so it never hides its own end or slides over a later row. */
+@media (min-width: 1024px) {
+  .faq-section .grid > .section-head, .blog-intro, .inner-page .grid > .medical-copy { align-self: start; }
+  .is-follow { position: sticky; top: calc(var(--nav) + var(--s-6)); }
+}
+.profile-background .profile-awards { margin-top: var(--s-7); }
+/* 10 treatments in rows of three: the last one runs as a wide card instead of standing alone */
+@media (min-width: 1024px) {
+  .inner-page .grid > .card.span-4:last-child:nth-child(3n+1) { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--s-6); align-items: center; }
+}
+/* home on short laptop screens: a block keeps its one (or two) screens but grows when its content is taller, instead of spilling into the next block */
+@media (min-width: 640px) and (max-height: 899px) {
+  main:not(.inner-page) > .section:not([data-moment="photo-chapters"]) { height: auto; min-height: calc(var(--h, 1) * 100svh); }
+}
+/* home hero: the promise at the top, three warm commitments pinned to the photo's bottom edge */
+.hero__support { margin-top: var(--s-4); color: var(--p-muted); font-size: 17px; line-height: 1.55; max-width: 52ch; }
+.hero__promise { list-style: none; padding: 0; margin: var(--s-6) 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.hero__promise li { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 12px 6px 7px; border: 1px solid color-mix(in srgb, var(--p-accent) 28%, transparent); border-radius: 999px; background: var(--p-surface); color: var(--p-ink); font-weight: 500; font-size: 14px; white-space: nowrap; }
+.hero__promise li::before { content: ""; width: 20px; height: 20px; flex: none; border-radius: 50%; background: var(--p-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 6.2 5 8.5l4.5-5' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat; }
+@media (min-width: 640px) {
+  .hero--home .hero__text { display: flex; flex-direction: column; align-self: stretch; }
+  .hero--home .hero__promise { margin-top: auto; }
+  .hero--home .hero__text > .btn-row { margin-bottom: var(--s-4); }
+}
+/* doctor hero: the portrait sits centred against long intro text instead of leaving a gap under it */
+@media (min-width: 1024px) { .profile-grid { align-items: center; } }
+/* short windows: the home hero grows past one screen rather than cutting off its copy */
+@media (min-width: 640px) and (max-height: 760px), (min-width: 640px) and (max-width: 1199px) {
+  main > .hero--home { height: auto !important; min-height: 100svh; }
+}
+/* phones: the support line already says "te escuchamos, te explicamos…", so the chips stay hidden and the hero keeps one screen */
+@media (max-width: 639px) { .hero__promise { display: none; } }
+
+/* AI portraits keep the reference-led framing; the picture fills its frame without adding height. */
+.hero__media img[data-source="ai-portrait"] { object-position: 50% 0%; }
+.doctor-portrait, .profile-grid .portrait-slot { position: relative; }
+.doctor-portrait > picture, .portrait-slot > picture { position: absolute; inset: 0; }
+.doctor-portrait img[data-source="ai-portrait"] { padding: 0; object-fit: cover; }
+.profile-grid .portrait-slot { padding: 0; overflow: hidden; background: var(--p-surface); }
+.portrait-slot img[data-source="ai-portrait"] { display: block; width: 100%; height: 100%; filter: none; object-fit: cover; }
+:is(.doctor-portrait, .portrait-slot) img[data-photo="dra-quisiguina"] { object-position: 50% 0%; }
+:is(.doctor-portrait, .portrait-slot) img[data-photo="dr-vivero"] { object-position: 50% 0%; }
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero--home .hero__media--ai-portrait { height: auto; aspect-ratio: 4 / 3; flex: none; min-height: 320px; }
+}
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .hero__media--ai-portrait .ly-float { left: 12px; bottom: 12px; width: calc(100% - 24px); padding: 12px; }
+}
+
+/* Phones: the hours card sits under the photo, never over the surgeons' faces, and the photo fills the rest of the first screen.
+   The img stays out of flow inside its frame, so its first paint is not counted as a layout shift. */
+@media (max-width: 639px) {
+  .hero--split .hero__media { height: auto; flex: 1 1 auto; min-height: 0; margin-top: var(--s-5); display: flex; flex-direction: column; gap: var(--s-3); overflow: visible; border-radius: 0; background: none; }
+  .hero--split .hero__media > picture { position: relative; flex: 1 1 280px; min-height: 280px; border-radius: var(--r-lg); overflow: hidden; }
+  .hero--split .hero__media > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero--split .hero__media .ly-float { position: static !important; width: 100% !important; left: auto !important; bottom: auto !important; }
+  /* compact note instead of a boxed card, so the photo keeps the room */
+  .hero--split .hero__media .ly-float { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s-3); row-gap: 2px; padding: 0 !important; border: 0; background: none; font-size: 14px; }
+  .hero--split .hero__media .ly-float > * { font-size: 14px; }
+  .hero--split .hero__media .ly-float__title { order: -1; flex-basis: 100%; font-weight: 600; }
+  /* home keeps one screen: the photo takes all the room; hours and urgencias follow in the urgencias section and the call bar */
+  .hero--home .hero__media .ly-float { display: none; }
+  .hero--home .hero__media > picture { flex: 1 1 auto; min-height: 240px; }
+  /* the pinned paso-a-paso screen ends above the call bar, so each step card shows whole */
+  main > [data-moment="photo-chapters"][data-moment].is-live > .mo-ph { padding-bottom: calc(var(--s-5) + 76px + env(safe-area-inset-bottom)) !important; }
+}

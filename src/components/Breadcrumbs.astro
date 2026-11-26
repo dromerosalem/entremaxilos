@@ -1,0 +1,7 @@
+---
+import {language} from '../lib/locale';
+const {text,path}=language(Astro.url.pathname);
+const {items=[]}=Astro.props;
+const trail=[{name:text('Inicio','Home'),path:path('/')},...items];
+---
+{items.length>0&&<nav class="breadcrumbs" aria-label={text('Ruta de navegación','Breadcrumb')}><ol>{trail.map((c,i)=><li>{i<trail.length-1?<a href={c.path}>{c.name}</a>:<span aria-current="page">{c.name}</span>}</li>)}</ol></nav>}

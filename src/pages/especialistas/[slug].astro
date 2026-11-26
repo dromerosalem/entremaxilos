@@ -1,0 +1,7 @@
+---
+import DoctorPage from '../../components/pages/DoctorPage.astro';
+import {profiles} from '../../data/doctors';
+export function getStaticPaths(){return Object.entries(profiles).map(([key,d])=>({params:{slug:key==='cinthya'?'dra-cinthya-quisiguina':'dr-freddy-vivero'},props:{key,d}}));}
+const {key,d}=Astro.props;
+---
+<DoctorPage key={key} d={d}/>

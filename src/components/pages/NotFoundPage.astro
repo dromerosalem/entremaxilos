@@ -1,0 +1,9 @@
+---
+import {language} from '../../lib/locale';
+import {pageCopyEn} from '../../data/pages-en';
+const {en,path}=language(Astro.url.pathname);
+const copy=(value:string)=>en?pageCopyEn[value]:value;
+import Breadcrumbs from '../Breadcrumbs.astro';import Base from '../../layouts/Base.astro';import Action from '../Action.astro';
+const crumbs=[{name:copy("Página no encontrada"),path:path('/404/')}];
+---
+<Base title={copy("Página no encontrada | Entre Máxilos")} description={copy("La página que buscas no está disponible. Encuentra los tratamientos de Entre Máxilos o solicita una cita en Quito.")} noindex crumbs={crumbs}><section class="basic-hero" data-enter><div class="wrap"><Breadcrumbs items={crumbs}/><h1>{copy("No encontramos esta página")}</h1><p>{copy("Revisa la dirección o vuelve a los tratamientos de cirugía oral y maxilofacial.")}</p><div class="btn-row"><Action/><a class="btn btn--secondary" href={path('/tratamientos/')}>{copy("Ver tratamientos")}</a></div></div></section></Base>

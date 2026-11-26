@@ -1,0 +1,9 @@
+---
+import {language} from '../../lib/locale';
+import {pageCopyEn} from '../../data/pages-en';
+const {en,path}=language(Astro.url.pathname);
+const copy=(value:string)=>en?pageCopyEn[value]:value;
+import Base from '../../layouts/Base.astro';import Hero from '../Hero.astro';import Doctors from '../Doctors.astro';
+const crumbs=[{name:copy("Especialistas"),path:path('/especialistas/')}];
+---
+<Base title={copy("Cirujanos maxilofaciales Quito | Entre Máxilos")} description={copy("Conoce a Cinthya Quisiguiña y Freddy Vivero, cirujanos maxilofaciales formados en la UNAM. Agenda tu cita en Quito.")} crumbs={crumbs}><Hero image="team-scrubs" source="ai-portrait" alt={en?'Dr. Cinthya Quisiguiña and Dr. Freddy Vivero, maxillofacial surgeons at Entre Máxilos':'Dra. Cinthya Quisiguiña y Dr. Freddy Vivero, cirujanos maxilofaciales de Entre Máxilos'} crumbs={crumbs} heading={en?"Meet your maxillofacial surgeons in Quito":"Nuestros cirujanos maxilofaciales en Quito"} intro={copy("Si te preocupa una molestia o la posibilidad de una cirugía, puedes empezar por contarnos tus dudas. Cinthya Quisiguiña y Freddy Vivero te escuchan y te explican las opciones para tu salud oral y facial.")}/><Doctors/></Base>

@@ -1,0 +1,25 @@
+# Allowlist: only what the website needs is committed.
+# Everything else at the project root (instructions, specs, reports, audits,
+# CVs, client photos, screenshots, tool settings) stays local by default.
+/*
+!/.gitignore
+!/package.json
+!/package-lock.json
+!/astro.config.mjs
+!/tsconfig.json
+!/vercel.json
+!/README.md
+!/src/
+!/public/
+!/scripts/
+
+# Internal notes inside the site folders
+/src/assets/img/MANIFEST.md
+
+# Build output, dependencies and local files anywhere
+node_modules/
+dist/
+.astro/
+.vercel/
+.env*
+.DS_Store

@@ -1,0 +1,7 @@
+---
+import {language} from '../lib/locale';
+const {locale,text,path}=language(Astro.url.pathname);
+import {whatsapp} from '../lib/schema';
+const {subject=text('una consulta de cirugía maxilofacial','oral and maxillofacial care'),label=text('Agenda tu valoración','Book your consultation'),secondary=false}=Astro.props;
+---
+<a class:list={["btn",secondary?"btn--secondary":"btn--primary"]} href={whatsapp(subject,locale,Astro.url.pathname===path('/tratamientos/trauma-facial-fracturas/'))}>{label}<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>

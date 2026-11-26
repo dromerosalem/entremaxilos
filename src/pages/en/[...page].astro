@@ -1,0 +1,24 @@
+---
+import {routePairs} from '../../data/routes.mjs';
+import {servicesEn} from '../../data/services-en';
+import {profilesEn} from '../../data/doctors-en';
+import HomePage from '../../components/pages/HomePage.astro';
+import ContactPage from '../../components/pages/ContactPage.astro';
+import PrivacyPage from '../../components/pages/PrivacyPage.astro';
+import FaqPage from '../../components/pages/FaqPage.astro';
+import ThankYouPage from '../../components/pages/ThankYouPage.astro';
+import NotFoundPage from '../../components/pages/NotFoundPage.astro';
+import TreatmentsPage from '../../components/pages/TreatmentsPage.astro';
+import SpecialistsPage from '../../components/pages/SpecialistsPage.astro';
+import TreatmentPage from '../../components/pages/TreatmentPage.astro';
+import DoctorPage from '../../components/pages/DoctorPage.astro';
+export function getStaticPaths(){
+ return routePairs.filter(([es])=>!es.startsWith('/blog/')).map(([es,en])=>({params:{page:en.slice(4,-1)||undefined},props:{es}}));
+}
+const {es}=Astro.props;
+const templates={'/':HomePage,'/contacto/':ContactPage,'/politica-de-privacidad/':PrivacyPage,'/preguntas-frecuentes/':FaqPage,'/gracias/':ThankYouPage,'/404/':NotFoundPage,'/tratamientos/':TreatmentsPage,'/especialistas/':SpecialistsPage};
+const t=servicesEn.find(t=>es===`/tratamientos/${t.slug}/`);
+const key=es.includes('dra-cinthya-quisiguina')?'cinthya':'freddy';
+const Page=templates[es]||(t?TreatmentPage:DoctorPage);
+---
+<Page t={t} key={key} d={profilesEn[key]}/>

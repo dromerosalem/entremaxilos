@@ -1,0 +1,16 @@
+---
+import {getCollection} from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import Action from '../Action.astro';
+import {language} from '../../lib/locale';
+import {absolute,doctorPath,clinicSchema} from '../../lib/schema';
+import {doctors} from '../../config/site';
+const {locale,en,text,path}=language(Astro.url.pathname);
+const posts=(await getCollection('articles',post=>post.data.lang===locale)).sort((a,b)=>a.data.translationKey.localeCompare(b.data.translationKey));
+const crumbs=[{name:'Blog',path:path('/blog/')}];
+const schema={'@context':'https://schema.org','@type':'Blog','@id':absolute(Astro.url.pathname+'#blog'),name:text('Blog de salud oral y facial','Oral and facial health blog'),inLanguage:en?'en':'es-EC',url:absolute(Astro.url.pathname),blogPost:posts.map(({data})=>({'@type':'BlogPosting',headline:data.title,url:absolute(`${path('/blog/')}${data.slug}/`),datePublished:'2026-11-26',publisher:{'@type':'MedicalClinic','@id':clinicSchema()['@id'],name:clinicSchema().name,logo:clinicSchema().logo},author:{'@type':'Person','@id':absolute(doctorPath(data.author)+'#person'),name:doctors[data.author].short,url:absolute(doctorPath(data.author,locale))}}))};
+---
+<Base title={text('Blog de salud oral y facial | Entre Máxilos','Oral and facial health blog | Entre Máxilos')} description={text('Guías sobre cordales, cirugía de los maxilares y golpes en la cara. Conoce los cuidados y señales de alarma. Agenda tu valoración.','Guides to wisdom teeth recovery, jaw surgery and facial injuries. Understand your options and warning signs. Request a consultation.')} crumbs={crumbs} schemas={[schema]}>
+  <section class="basic-hero blog-index"><div class="wrap"><Breadcrumbs items={crumbs}/><div class="grid blog-index__grid"><div class="span-5 blog-intro"><h1>{text('Blog de salud oral y facial','Oral and facial health blog')}</h1><p>{text('¿Te preguntas cómo será la recuperación o si necesitas cirugía? Estas guías de Entre Máxilos te ayudan a orientarte; en consulta te escuchamos y aclaramos lo que significa para tu caso.','Wondering what recovery will be like or whether you need surgery? These guides from Entre Máxilos can help you get started. At your consultation, we listen and explain what the information means for your care.')}</p><Action/></div><ul class="blog-list span-6 start-7" aria-label={text('Guías para pacientes','Patient guides')}>{posts.map(({data})=><li><h2><a class="link" href={`${path('/blog/')}${data.slug}/`}>{data.title}</a></h2><p>{data.description}</p><p class="article-meta">{text('Por','By')} <a class="link" href={doctorPath(data.author,locale)}>{doctors[data.author].short}</a> · <time datetime="2026-11-26">{text('26 de noviembre de 2026','November 26, 2026')}</time></p></li>)}</ul></div></div></section>
+</Base>

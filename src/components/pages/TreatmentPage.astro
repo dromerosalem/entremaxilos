@@ -1,0 +1,46 @@
+---
+import {profiles} from '../../config/site';
+import {getCollection} from 'astro:content';
+import {language} from '../../lib/locale';
+const {locale,en,text,path}=language(Astro.url.pathname);
+import Base from '../../layouts/Base.astro';import Hero from '../Hero.astro';import Doctors from '../Doctors.astro';import Faq from '../Faq.astro';import Photo from '../Photo.astro';import {servicesEn} from '../../data/services-en';
+import {services} from '../../data/services';import {procedureSchema,medicalPageSchema,faqSchema} from '../../lib/schema';
+const {t}=Astro.props;
+const article=(await getCollection('articles',post=>post.data.lang===locale&&post.data.treatment===t.slug))[0];
+const crumbs=[{name:text('Tratamientos','Treatments'),path:path('/tratamientos/')},{name:t.name,path:path(`/tratamientos/${t.slug}/`)}];
+const publicationPattern:Record<string,RegExp>={
+ 'cirugia-ortognatica':/orthognathic|vertical ramus osteotomies/i,
+ 'trauma-facial-fracturas':/fractura de cóndilo/i,
+ 'quistes-y-tumores-maxilares':/ameloblastoma|odontogenic tumor/i,
+ 'implantes-dentales-y-cigomaticos':/implantes cigomáticos/i,
+ 'infecciones-faciales-graves':/infecciones odontogénicas/i,
+ 'mentoplastia-perfilamiento-facial':/cirugía ortofacial/i,
+ 'injertos-oseos-y-elevacion-de-seno':/alveolar ridge preservation/i,
+};
+const publications=[...new Map(Object.values(profiles).flatMap(d=>d.publications).filter(([title])=>publicationPattern[t.slug]?.test(title)).map(p=>[p[2],p])).values()];
+const warning=t.sections.find(s=>s.warning);
+const groups=[];
+for(const section of t.sections.filter(s=>!s.warning)){
+  const previous=groups.at(-1);
+  if(previous?.length===1&&!previous[0].table&&!section.table) previous.push(section);
+  else groups.push([section]);
+}
+---
+<Base title={t.title} description={t.description} subject={t.name.toLowerCase()} crumbs={crumbs} ogImage={{src:`/images/og-${t.image}.jpg`,width:1200,height:630,alt:t.alt}} schemas={[procedureSchema(t,locale),medicalPageSchema(t,locale),faqSchema(t.faqs,locale)]}>
+{t.slug==='labio-leporino-y-paladar-hendido'&&<Fragment><!-- TODO(client): confirmar que atienden niños --></Fragment>}
+<Hero crumbs={crumbs} heading={t.h1} intro={t.intro} image={t.image} alt={t.alt} subject={t.name.toLowerCase()} callFirst={t.slug==='trauma-facial-fracturas'}/>
+<section class="section treatment-section"><div class="wrap grid">
+{warning&&<aside class="medical-alert span-12" data-treatment-copy aria-labelledby="warning-h"><h2 id="warning-h">{warning.heading}</h2>{warning.paragraphs?.map(p=><p>{p}</p>)}</aside>}
+<div class="span-5 medical-copy" data-treatment-copy><h2>{t.definitionHeading}</h2><p>{t.what}</p><h2>{text('¿Es para ti?','Could this be right for you?')}</h2><p>{t.who}</p></div><div class="span-6 start-7 medical-copy"><div data-treatment-copy><h2>{text('Cómo decidimos el siguiente paso contigo','How we plan your care with you')}</h2><p>{en?`At Entre Máxilos, Dra. Cinthya Quisiguiña and Dr. Freddy Vivero discuss your options for ${t.name.toLowerCase()} in Quito.`:`En Entre Máxilos, la Dra. Cinthya Quisiguiña y el Dr. Freddy Vivero valoran contigo las opciones de ${t.name.toLowerCase()} en Quito.`}</p><p>{t.method}</p><ol class="procedure-steps"><li>{text('Escuchamos tus dudas y revisamos los estudios.','We listen and review your tests.')}</li><li>{text('Te explicamos el plan y sus alternativas.','We explain your options.')}</li><li>{text('Solo indicamos un procedimiento si lo necesitas.','We consider procedures only when indicated.')}</li><li>{text('Te acompañamos en los controles y cuidados.','We support your recovery.')}</li></ol></div><p class="medical-review">{en?'Reviewed by Dra. Cinthya Quisiguiña and Dr. Freddy Vivero, oral and maxillofacial surgeons':'Contenido revisado por la Dra. Cinthya Quisiguiña y el Dr. Freddy Vivero, cirujanos orales y maxilofaciales'} · <time datetime="2026-11">{text('noviembre 2026','November 2026')}</time></p></div></div></section>
+{groups.map(group=><section class="section treatment-section"><div class="wrap grid">{group.map((s,i)=><div class:list={['medical-copy',s.table?'span-12':group.length===1?'span-7':i===0?'span-5':'span-6 start-7']} data-treatment-copy>
+<h2>{s.heading}</h2>{s.paragraphs?.map(p=><p>{p}</p>)}
+{s.bullets&&<ul>{s.bullets.map(item=><li>{item}</li>)}</ul>}
+{s.table&&<div class="treatment-table"><table><caption class="sr-only">{text('Comparación de opciones para reponer dientes','Comparison of options for replacing teeth')}</caption><thead><tr>{s.table.headings.map(h=><th scope="col">{h}</th>)}</tr></thead><tbody>{s.table.rows.map(row=><tr>{row.map((cell,j)=>j===0?<th scope="row">{cell}</th>:<td><span class="table-mobile-label" aria-hidden="true">{s.table.headings[j]}: </span>{cell}</td>)}</tr>)}</tbody></table></div>}
+{s.link&&<a class="link" href={path(`/tratamientos/${s.link.slug}/`)}>{s.link.label}</a>}
+</div>)}</div></section>)}
+<section class="section treatment-section"><div class="wrap grid"><div class="span-5 medical-copy" data-treatment-copy><h2>{text('Qué esperar mientras te recuperas','What to expect as you recover')}</h2><p>{t.recovery}</p><h2>{text('Riesgos que debes conocer antes de decidir','Risks to understand before deciding')}</h2><p>{t.risks}</p><p>{text('Conversamos sobre beneficios, riesgos y alternativas antes de decidir contigo.','We discuss benefits, risks and alternatives with you before deciding.')}</p></div><figure class="develop span-6 start-7"><Photo name="process-followup" alt={text('Consulta de seguimiento con una persona vista de espaldas','Follow-up consultation with a person seen from behind')}/></figure></div></section>
+<Faq items={t.faqs} treatment/>
+<section class="section treatment-sources"><div class="wrap">{publications.length>0&&<div class="team-publications"><h2>{text('Publicaciones de nuestros especialistas','Publications by our specialists')}</h2>{t.slug==='implantes-dentales-y-cigomaticos'&&<p>{text('El Dr. Freddy Vivero es coautor de esta publicación sobre implantes cigomáticos.','Dr. Freddy Vivero is a coauthor of this publication on zygomatic implants.')}</p>}<ul>{publications.map(([title,journal,doi])=><li><a class="link" href={`https://doi.org/${doi}`} target="_blank" rel="noopener">{title}</a> · {journal}</li>)}</ul></div>}<h2>{text('Fuentes','Sources')}</h2><ul class="clinical-sources">{t.sources.map(([label,href])=><li><a class="link" href={href} target="_blank" rel="noopener">{label}</a></li>)}</ul></div></section>
+{article&&<section class="section read-also"><div class="wrap"><h2>{text('Lee también','Read also')}</h2><a class="link" href={`${path('/blog/')}${article.data.slug}/`}>{article.data.title}</a></div></section>}
+<Doctors related={t.related.map(slug=>(en?servicesEn:services).find(s=>s.slug===slug))}/>
+</Base>

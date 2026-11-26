@@ -1,0 +1,9 @@
+---
+import {language} from '../../lib/locale';
+import {pageCopyEn} from '../../data/pages-en';
+const {en,path}=language(Astro.url.pathname);
+const copy=(value:string)=>en?pageCopyEn[value]:value;
+import Breadcrumbs from '../Breadcrumbs.astro';import Base from '../../layouts/Base.astro';import Action from '../Action.astro';
+const crumbs=[{name:copy("Solicitud enviada"),path:path('/gracias/')}];
+---
+<Base title={copy("Solicitud de cita enviada | Entre Máxilos")} description={copy("Gracias por solicitar una cita. Entre Máxilos se comunicará contigo para confirmar la disponibilidad.")} noindex crumbs={crumbs}><section class="basic-hero" data-enter><div class="wrap"><Breadcrumbs items={crumbs}/><h1>{copy("Recibimos tu solicitud de cita")}</h1><p>{copy("Gracias por escribirnos y contarnos lo que necesitas. Te contactaremos al teléfono que dejaste para revisar la disponibilidad y confirmar tu cita contigo. Por ahora, tu solicitud está enviada; la cita aún no está confirmada.")}</p><Action label={copy("Escribir por WhatsApp")}/><p><a class="link" href={path('/')}>{copy("Volver al inicio")}</a></p></div></section></Base>

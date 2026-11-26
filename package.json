@@ -1,0 +1,23 @@
+{
+  "name": "entremaxilos",
+  "type": "module",
+  "scripts": {
+    "dev": "ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "prebuild": "node scripts/prepare.mjs",
+    "build": "ASTRO_TELEMETRY_DISABLED=1 astro build",
+    "preview": "ASTRO_TELEMETRY_DISABLED=1 astro preview",
+    "verify": "node scripts/verify.mjs",
+    "postbuild": "node scripts/postbuild.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "latest",
+    "@fontsource-variable/red-hat-display": "latest",
+    "@fontsource-variable/red-hat-text": "latest",
+    "astro": "latest"
+  },
+  "devDependencies": {
+    "@fontsource/montserrat": "^5.3.0",
+    "opentype.js": "^2.0.0",
+    "potrace": "^2.1.8"
+  }
+}

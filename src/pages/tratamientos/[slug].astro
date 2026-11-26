@@ -1,0 +1,7 @@
+---
+import TreatmentPage from '../../components/pages/TreatmentPage.astro';
+import {services} from '../../data/services';
+export function getStaticPaths(){return services.map(t=>({params:{slug:t.slug},props:{t}}));}
+const {t}=Astro.props;
+---
+<TreatmentPage t={t}/>

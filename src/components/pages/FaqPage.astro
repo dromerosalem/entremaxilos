@@ -1,0 +1,12 @@
+---
+import {language,reviewFor} from '../../lib/locale';
+import {pageCopyEn} from '../../data/pages-en';
+const {locale,en,path}=language(Astro.url.pathname);
+const copy=(value:string)=>en?pageCopyEn[value]:value;
+const review=reviewFor(locale);
+import {commonFaqEn} from '../../data/faq-en';
+const commonFaq=en?commonFaqEn:commonFaqEs;
+import Base from '../../layouts/Base.astro';import Hero from '../Hero.astro';import Faq from '../Faq.astro';import {commonFaq as commonFaqEs} from '../../data/faq';import {faqSchema} from '../../lib/schema';
+const crumbs=[{name:copy("Preguntas frecuentes"),path:path('/preguntas-frecuentes/')}];
+---
+<Base title={copy("Preguntas de cirugía maxilofacial | Entre Máxilos")} description={copy("Resuelve dudas sobre tu consulta de cirugía maxilofacial en Quito, estudios y urgencias. Solicita una cita.")} crumbs={crumbs} schemas={[faqSchema(commonFaq,locale)]}><Hero crumbs={crumbs} heading={copy("Tu consulta maxilofacial en Quito")} intro={copy("Es normal tener preguntas antes de tu primera cita. Aquí te orientamos sobre qué llevar, cómo agendar y cuándo acudir a emergencias; en consulta conversamos sobre tus dudas.")}/><Faq items={commonFaq}><div class="medical-copy"><h2>{copy("Información para tu valoración")}</h2><p>{en?"At Entre Máxilos, we listen to your questions and explain your options.":"En Entre Máxilos, escuchamos tus dudas y te explicamos tus opciones."}</p><p>{en?'Read about ':'Revisa los '}<a class="link" href={path('/tratamientos/')}>{copy("tratamientos")}</a>{en?' or meet the ':' o conoce a los '}<a class="link" href={path('/especialistas/')}>{copy("especialistas")}</a>{en?' before your appointment.':' antes de tu cita.'}</p><p class="medical-review">{review}</p></div></Faq></Base>

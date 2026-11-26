@@ -1,0 +1,32 @@
+---
+import {getCollection,render,type CollectionEntry} from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Breadcrumbs from '../Breadcrumbs.astro';
+import Action from '../Action.astro';
+import Photo from '../Photo.astro';
+import {language} from '../../lib/locale';
+import {absolute,doctorPath,personSchema,clinicSchema} from '../../lib/schema';
+import {doctors,profiles} from '../../config/site';
+import {services} from '../../data/services';
+import {servicesEn} from '../../data/services-en';
+interface Props {post:CollectionEntry<'articles'>}
+const {post}=Astro.props;
+const {Content}=await render(post);
+const {data}=post;
+const {locale,en,text,path}=language(Astro.url.pathname);
+const otherArticles=(await getCollection('articles',entry=>entry.data.lang===locale&&entry.id!==post.id)).slice(0,2);
+const treatment=(en?servicesEn:services).find(t=>t.slug===data.treatment)!;
+const subject=treatment.name.toLowerCase();
+const doctor=doctors[data.author];
+const crumbs=[{name:'Blog',path:path('/blog/')},{name:data.title,path:Astro.url.pathname}];
+const schema={'@context':'https://schema.org','@type':'BlogPosting','@id':absolute(Astro.url.pathname+'#article'),headline:data.title,description:data.description,inLanguage:en?'en':'es-EC',datePublished:'2026-11-26',dateModified:'2026-11-26',author:{'@type':'Person','@id':personSchema(data.author,profiles[data.author])['@id'],name:doctor.short,url:absolute(doctorPath(data.author,locale))},publisher:{'@type':'MedicalClinic','@id':clinicSchema()['@id'],name:clinicSchema().name,logo:clinicSchema().logo},mainEntityOfPage:{'@type':'WebPage','@id':absolute(Astro.url.pathname)},image:absolute(`/images/og-${treatment.image}.jpg`)};
+---
+<Base title={data.seoTitle} description={data.description} crumbs={crumbs} subject={subject} ogImage={{src:`/images/og-${treatment.image}.jpg`,width:1200,height:630,alt:treatment.alt}} schemas={[schema]}>
+  <article class="blog-article">
+    <header class="wrap article-header"><Breadcrumbs items={crumbs}/><h1>{data.title}</h1><p class="article-byline medical-review">{text(`Escrito y revisado por ${data.author==='cinthya'?'la':'el'}`,'Written and reviewed by')} <a class="link" href={doctorPath(data.author,locale)} rel="author">{doctor.short}</a> · <time datetime={data.reviewed}>{text('noviembre 2026','November 2026')}</time></p><p class="article-meta">{text('Información general para pacientes de Entre Máxilos.','General patient information from Entre Máxilos.')}</p><Action subject={subject}/></header>
+    <div class="wrap article-reading"><div class="medical-copy" data-article-copy><Content/></div><figure class="article-image"><Photo name={treatment.image} alt={treatment.alt}/></figure>
+      <aside class="article-related medical-copy" aria-labelledby="related-h"><h2 id="related-h">{text('Tratamiento relacionado','Related treatment')}</h2><p><a class="link" href={path(`/tratamientos/${treatment.slug}/`)}>{treatment.name}</a></p><Action subject={subject}/><h2>{text('¿Qué otras dudas tienes?','What else would you like to understand?')}</h2><ul>{otherArticles.map(entry=><li><a class="link" href={`${path('/blog/')}${entry.data.slug}/`}>{entry.data.title}</a></li>)}</ul></aside>
+      <section class="article-sources treatment-sources" aria-labelledby="sources-h"><h2 id="sources-h">{text('Fuentes','Sources')}</h2><ul>{data.sources.map(source=><li><a class="link" href={source.url} target="_blank" rel="noopener">{source.label}</a></li>)}</ul></section>
+    </div>
+  </article>
+</Base>

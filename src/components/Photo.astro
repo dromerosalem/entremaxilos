@@ -1,0 +1,28 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+const images = import.meta.glob<{default: ImageMetadata}>(['../assets/img/*.png','!../assets/img/og.png'], {eager: true});
+const {name, alt, hero = false, source = 'stand-in', usage = hero ? 'hero' : 'split', class: className = ''} = Astro.props;
+const src = images[`../assets/img/${hero && name === 'trauma' ? 'trauma-hero' : name}.png`].default;
+// Include retina candidates without ever enlarging the source original.
+const widths = [...new Set([400, 684, 768, 1100, 1360, 1600, 1920, 2560, src.width].filter(w => w <= src.width))].sort((a,b) => a-b);
+// Cover needs max(frame width, frame height × source ratio); srcset adds DPR, capped by the original.
+const ratio = src.width / src.height;
+const coverSize = (width: string, height: string, zoom = 1) =>
+  `min(${src.width}px, calc(max(${width}, calc((${height}) * ${ratio})) * ${zoom}))`;
+const phoneWidth = 'calc(100vw - 48px)';
+const tabletWidth = 'calc(100vw - 96px)';
+const splitWidth = 'min(628px, calc((100vw - 184px) / 2))';
+const phoneHeight = `calc((100vw - 48px) * 0.75)`;
+const sizes = usage === 'chapter'
+  ? `(max-width: 639px) ${coverSize(phoneWidth, '100svh - 168px', 1.06)}, (max-width: 1023px) ${coverSize(tabletWidth, '100svh - 168px', 1.06)}, ${coverSize('min(1280px, calc(100vw - 160px))', '100svh - 168px', 1.06)}`
+  : usage === 'hero'
+  ? `(max-width: 639px) ${coverSize(phoneWidth, 'max(240px, calc(100svh - 192px))')}, (max-width: 1023px) ${coverSize(tabletWidth, 'max(240px, calc(100svh - 184px))')}, ${coverSize(splitWidth, '100svh - 184px')}`
+  : usage === 'close'
+  // Desktop can stretch beside the booking form; request the original for that unbounded crop.
+  ? `(max-width: 639px) ${coverSize(phoneWidth, '(100vw - 48px) * 360 / 342')}, (max-width: 1023px) ${coverSize(tabletWidth, tabletWidth)}, ${src.width}px`
+  : usage === 'card'
+  ? `(max-width: 639px) ${coverSize(phoneWidth, phoneHeight)}, (max-width: 1023px) ${coverSize(tabletWidth, '(100vw - 96px) * 0.75')}, ${coverSize('min(411px, calc((100vw - 208px) / 3))', 'min(308.25px, calc((100vw - 208px) / 4))')}`
+  : `(max-width: 639px) ${coverSize(phoneWidth, phoneHeight)}, (max-width: 1023px) ${coverSize(tabletWidth, usage === 'split' ? '480px' : '(100vw - 96px) * 0.75')}, ${coverSize(splitWidth, usage === 'split' ? '480px' : '100svh - 192px')}`;
+---
+<Picture src={src} alt={alt} formats={['avif','webp']} fallbackFormat="webp" widths={widths} sizes={sizes} width={src.width} height={src.height} loading={hero ? 'eager' : 'lazy'} fetchpriority={hero ? 'high' : 'auto'} class={className} data-source={source} data-photo={name} data-subject={alt}/>

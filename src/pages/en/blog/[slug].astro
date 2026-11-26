@@ -1,0 +1,7 @@
+---
+import {getCollection} from 'astro:content';
+import BlogArticlePage from '../../../components/pages/BlogArticlePage.astro';
+export async function getStaticPaths(){return (await getCollection('articles',post=>post.data.lang==='en')).map(post=>({params:{slug:post.data.slug},props:{post}}));}
+const {post}=Astro.props;
+---
+<BlogArticlePage post={post}/>
