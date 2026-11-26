@@ -99,23 +99,19 @@ footer.closing .closing__cta { isolation: isolate; }
 }
 @media (max-width: 639px) {
   .nav:not(.is-open) .nav__actions + .nav__toggle { margin-left: auto; }
-  main > .hero--split { padding-top: calc(var(--nav) + var(--hgap)); padding-bottom: calc(var(--hpadb) + 72px + env(safe-area-inset-bottom)); }
-  .hero--split > .wrap > .hero-text { height: 100%; min-height: 0; }
+  main > .hero--split { height: auto; min-height: 0; padding-top: calc(var(--nav) + var(--hgap)); padding-bottom: var(--hpadb); }
+  .hero--split > .wrap > .hero-text { height: auto; min-height: 0; }
   .hero--split .hero__text { flex: none; }
   .hero--split .hero__text > * + * { margin-top: var(--s-4); }
   .hero--split .hero__text > .btn-row { margin-top: var(--s-5); gap: var(--s-2); }
   .hero--split .hero__lead { font-size: 17px !important; line-height: 1.5; }
   .hero--split > .wrap { height: auto; }
-  main > .hero--home > .wrap { height: 100%; }
   .doctors-section { --hm: 2; min-height: calc(2 * 100svh); }
   .doctors-grid { grid-template-rows: auto auto; row-gap: var(--s-5); }
   .close-picture { aspect-ratio: 342 / 360; }
   footer.closing { min-height: 0; }
   /* Use the system's 96/48 section padding, with no unused fractional footer row. */
   .section:not([data-moment="photo-chapters"]) > .wrap { height: auto; }
-}
-@media (min-width: 360px) and (max-width: 639px) and (min-height: 800px) {
-  main > .hero--home { height: 100svh; min-height: 0; }
 }
 @media (min-width: 1280px) {
   /* Keep the section's foot filled after removing the cards' forced height. */
@@ -128,7 +124,7 @@ footer.closing .closing__cta { isolation: isolate; }
   .doctor-portrait { width: min(100%, 240px); margin: 0 auto; }
 }
 @media (max-width: 639px) {
-  /* Balance the sticky bar clearance with the following section's system spacing. */
+  /* One section gap follows the content-height home hero. */
   main > .hero--home + .section { padding-top: var(--s-7); }
   main [data-moment="photo-chapters"].is-live > .mo-ph { padding-bottom: calc(var(--s-6) + 72px + env(safe-area-inset-bottom)); }
 }
@@ -404,22 +400,34 @@ main.inner-page ~ footer.closing .close-copy { align-self: center; }
   .hero__media--ai-portrait .ly-float { left: 12px; bottom: 12px; width: calc(100% - 24px); padding: 12px; }
 }
 
-/* Phones: the hours card sits under the photo, never over the surgeons' faces, and the photo fills the rest of the first screen.
+/* Phones: the hours card sits under a width-sized photo, never over the surgeons' faces.
    The img stays out of flow inside its frame, so its first paint is not counted as a layout shift. */
 @media (max-width: 639px) {
-  .hero--split .hero__media { height: auto; flex: 1 1 auto; min-height: 0; margin-top: var(--s-5); display: flex; flex-direction: column; gap: var(--s-3); overflow: visible; border-radius: 0; background: none; }
-  .hero--split .hero__media > picture { position: relative; flex: 1 1 280px; min-height: 280px; border-radius: var(--r-lg); overflow: hidden; }
-  .hero--split .hero__media > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero--split .hero__media { height: auto; flex: none; min-height: 0; margin-top: var(--s-5); display: flex; flex-direction: column; gap: var(--s-3); overflow: visible; border-radius: 0; background: none; }
+  .hero--split .hero__media > picture { position: relative; height: auto; flex: none; min-height: 0; aspect-ratio: 4 / 3; border-radius: var(--r-lg); overflow: hidden; }
+  .hero--split .hero__media > picture > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0%; }
+  .inner-page > .hero--split { padding-bottom: var(--hpadb); }
+  main.inner-page > .hero--split + .section { padding-top: var(--s-7); }
   .hero--split .hero__media .ly-float { position: static !important; width: 100% !important; left: auto !important; bottom: auto !important; }
   /* compact note instead of a boxed card, so the photo keeps the room */
   .hero--split .hero__media .ly-float { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: var(--s-3); row-gap: 2px; padding: 0 !important; border: 0; background: none; font-size: 14px; }
   .hero--split .hero__media .ly-float > * { font-size: 14px; }
   .hero--split .hero__media .ly-float__title { order: -1; flex-basis: 100%; font-weight: 600; }
-  /* home keeps one screen: the photo takes all the room; hours and urgencias follow in the urgencias section and the call bar */
+  /* Home hours and urgencias follow in the urgencias section and the call bar. */
   .hero--home .hero__media .ly-float { display: none; }
-  .hero--home .hero__media > picture { flex: 1 1 auto; min-height: 240px; }
+  /* home: at least one screen (no next heading peeking in); the 4:3 photo is the minimum and takes any leftover height, so tall phones get a taller photo instead of a blank band */
+  main > .hero--home { min-height: 100svh; display: flex; flex-direction: column; }
+  main > .hero--home > .wrap, main > .hero--home .hero-text { flex: 1 0 auto; display: flex; flex-direction: column; }
+  .hero--home .hero__media, .hero--home .hero__media > picture { flex: 1 0 auto; }
   /* the pinned paso-a-paso screen ends above the call bar, so each step card shows whole */
   main > [data-moment="photo-chapters"][data-moment].is-live > .mo-ph { padding-bottom: calc(var(--s-5) + 76px + env(safe-area-inset-bottom)) !important; }
+}
+/* tall phones: the home hero is exactly one screen and the photo absorbs the difference (never under 200px), so a longer headline still fits;
+   shorter phones keep the content-height hero above, so the photo never runs into the next section */
+@media (max-width: 639px) and (min-height: 830px) {
+  main > .hero--home { height: 100svh; }
+  main > .hero--home > .wrap, main > .hero--home .hero-text, .hero--home .hero__media { flex: 1 1 auto; min-height: 0; }
+  .hero--home .hero__media > picture { flex: 1 1 0; min-height: 200px; aspect-ratio: auto; }
 }
 
 /* footer credit link: a 44px tap area that adds no height to the footer */
