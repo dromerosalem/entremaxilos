@@ -50,7 +50,7 @@ for(const [es,en] of routePairs)for(const route of [es,en]){
 }
 for(const [route,{html,file:label,en}] of pageData){
  const tree=parse(html);const main=querySelector(tree,'main');const head=querySelector(tree,'head');
- assert.ok(textOf(querySelector(tree,'.footer__legal')).includes(en?"Images generated with AI; the specialists' portraits are based on their real photographs.":'Imágenes generadas con IA; los retratos de los especialistas se basan en sus fotografías reales.'),label+' AI portrait disclosure');
+ assert.doesNotMatch(textOf(querySelector(tree,'.footer__legal')),/generadas con IA|generated with AI/,label+' footer AI line removed');
  assert.doesNotMatch(html,/blefaroplastia|otoplastia/i,label+' excluded treatment');
  assert.equal(querySelectorAll(tree,'h1').length,1,label+' H1');
  assert.equal(querySelector(tree,'html').attributes.lang,en?'en':'es-EC',label+' language');
