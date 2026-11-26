@@ -51,6 +51,7 @@ for(const [es,en] of routePairs)for(const route of [es,en]){
 for(const [route,{html,file:label,en}] of pageData){
  const tree=parse(html);const main=querySelector(tree,'main');const head=querySelector(tree,'head');
  assert.doesNotMatch(textOf(querySelector(tree,'.footer__legal')),/generadas con IA|generated with AI/,label+' footer AI line removed');
+ assert.match(textOf(querySelector(tree,'.footer__legal')),en?/Web design: David Romero Salem/:/Diseño web: David Romero Salem/,label+' web design credit');
  assert.doesNotMatch(html,/blefaroplastia|otoplastia/i,label+' excluded treatment');
  assert.equal(querySelectorAll(tree,'h1').length,1,label+' H1');
  assert.equal(querySelector(tree,'html').attributes.lang,en?'en':'es-EC',label+' language');
@@ -268,7 +269,7 @@ for(const [route,{html,file:label,en}] of pageData){
   assert.equal(certification.recognizedBy['@type'],'Organization');assert.equal(certification.recognizedBy.name,original.certification.council);
   assert.equal(certification.identifier,key==='cinthya'?'1345':'1354');
   assert.equal(certification.validFrom,key==='freddy'?'2026-04-30':undefined);assert.equal(certification.validUntil,key==='freddy'?'2031-04-29':undefined);
-  assert.match(textOf(main),en?/AI-generated portrait based on real photographs/:/Retrato generado con IA a partir de fotografías reales/);
+  assert.doesNotMatch(textOf(main),/AI-generated portrait|Retrato generado con IA/,label+' profile AI note removed');
   assert.match(textOf(main),en?/Consultations in Spanish and English/:/Consultas en español e inglés/);assert.deepEqual(person.hasCredential.map(c=>c.name),original.credentials,label+' unchanged credentials');
   assert.deepEqual(person.sameAs,[original.orcid,...(original.linkedin?[original.linkedin]:[])]);
   assert.ok(!('inLanguage' in person));assert.equal(person.knowsAbout.length,10);

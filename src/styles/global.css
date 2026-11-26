@@ -421,3 +421,7 @@ main.inner-page ~ footer.closing .close-copy { align-self: center; }
   /* the pinned paso-a-paso screen ends above the call bar, so each step card shows whole */
   main > [data-moment="photo-chapters"][data-moment].is-live > .mo-ph { padding-bottom: calc(var(--s-5) + 76px + env(safe-area-inset-bottom)) !important; }
 }
+
+/* footer credit link: a 44px tap area that adds no height to the footer */
+.footer__legal a.link { position: relative; }
+.footer__legal a.link::before { content: ''; position: absolute; inset: 50% 0 auto; height: 44px; transform: translateY(-50%); }
